@@ -1,6 +1,7 @@
 # Setbox Homebrew Tap
 
 ```bash
+brew trust setbox/tap
 brew install setbox/tap/pagelume
 ```
 
