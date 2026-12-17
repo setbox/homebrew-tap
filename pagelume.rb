@@ -5,31 +5,29 @@
 class Pagelume < Formula
   desc "Read your Kindle over USB and send it to Pagelume"
   homepage "https://pagelume.setbox.com.br"
-  version "0.3.2"
+  version "0.4.0"
 
   on_macos do
-    url "https://github.com/setbox/pagelume-site/releases/download/v0.3.2/pagelume_darwin_all.tar.gz"
-    sha256 "efc60c87b59b63fadd42a6a380303a7c85b3b7af7bc6effb89c47252f76870cd"
+    url "https://github.com/setbox/pagelume-site/releases/download/v0.4.0/pagelume_darwin_all.tar.gz"
+    sha256 "ac8b1ff599b43baba064353a961a385dbe89430c505ebf23989194af4c23eb14"
 
-    def install
+    define_method(:install) do
       bin.install "pagelume"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/setbox/pagelume-site/releases/download/v0.3.2/pagelume_linux_amd64.tar.gz"
-      sha256 "d40b1bde81f86228ec4e3898a53867c9e320c0559bebfe79c551fad309a24205"
-
-      def install
+      url "https://github.com/setbox/pagelume-site/releases/download/v0.4.0/pagelume_linux_amd64.tar.gz"
+      sha256 "624775514890c5db8a68676da0f75233f8694286f79d339c96739b82b311f4f3"
+      define_method(:install) do
         bin.install "pagelume"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/setbox/pagelume-site/releases/download/v0.3.2/pagelume_linux_arm64.tar.gz"
-      sha256 "d87eaa36421225db88ba1adebe532a9222e365a9ea7ea49a84649e7735b7dccc"
-
-      def install
+      url "https://github.com/setbox/pagelume-site/releases/download/v0.4.0/pagelume_linux_arm64.tar.gz"
+      sha256 "8256999529b429eb7ab0b73c7e6890e88fe3fdce30368bdfa8ab41bef6c27195"
+      define_method(:install) do
         bin.install "pagelume"
       end
     end
